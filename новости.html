@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Красный Крест - Новости</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #c72c3b;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        nav {
+            margin: 20px 0;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+        }
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        .news-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .news-item h2 {
+            color: #c72c3b;
+            margin-top: 0;
+        }
+        .news-date {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #333;
+            color: white;
+            width: 100%;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        ul, ol {
+            padding-left: 40px;
+            margin-top: 1em;
+            margin-bottom: 1em;
+        }
+        
+        .comments-section {
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .comment-form {
+            margin-bottom: 20px;
+        }
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        .comment-form button {
+            background-color: #c72c3b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .comment-form button:hover {
+            background-color: #a82431;
+        }
+        .comments-list {
+            margin-top: 15px;
+        }
+        .comment {
+            background-color: #f5f5f5;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 3px solid #c72c3b;
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #c72c3b;
+            margin-bottom: 5px;
+        }
+        .comment-date {
+            font-size: 0.8em;
+            color: #666;
+            margin-left: 10px;
+        }
+        .comment-text {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Новости</h1>
+    <nav>
+        <ul>
+            <li><a href="главная.html">Главная</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="news-item">
+        <h2>Открыт пункт красного креста в связи с недавним наводнением</h2>
+        <p class="news-date">Дата: 18 октября 2024 года</p>
+        <p>Красный Крест продолжает предоставлять помощь тем, кто пострадал от недавних стихийных бедствий. Мы призываем всех желающих поддержать нашу инициативу, пункт помощи по адресу Ивинская 23 принимает продукты, теплую одежду и лекарства для пострадавших. Адреса пунктов:</p>
+        <ul>
+            <li>Проспект Литейный 42а</li>
+            <li>Ул. Комсомолов 11</li>
+            <li>Ул. Ивинская 12</li>
+        </ul>
+        
+        <div class="comments-section">
+            <h3>Комментарии</h3>
+            <div class="comment-form">
+                <textarea placeholder="Оставьте ваш комментарий..." class="comment-input"></textarea>
+                <button onclick="addComment(this)">Отправить</button>
+            </div>
+            <div class="comments-list" id="comments-1">
+            </div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <h2>Новая программа помощи пенсионерам</h2>
+        <p class="news-date">Дата: 25 ноября 2024 года</p>
+        <p>Мы запускаем новую программу помощи для нуждающихся пенсионеров. За пособием и социальной помощью обращайтесь по горячей линии +8 812 52 52</p>
+        
+        <div class="comments-section">
+            <h3>Комментарии</h3>
+            <div class="comment-form">
+                <textarea placeholder="Оставьте ваш комментарий..." class="comment-input"></textarea>
+                <button onclick="addComment(this)">Отправить</button>
+            </div>
+            <div class="comments-list" id="comments-2">
+            </div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <h2>Репортаж про сверхспособности</h2>
+        <p class="news-date">Дата: 2 декабря 2024 года</p>
+        <p>Наш репортер с канала "Мастерская Настроения" собрал шокирующие материалы про людей со сверхспособностями. Подробности:</p>
+        <a href="https://www.youtube.com/watch?v=atr8Aw0xJI8">СМОТРЕТЬ БЕЗ СМС И РЕГИСТРАЦИИ</a>
+        
+        <div class="comments-section">
+            <h3>Комментарии</h3>
+            <div class="comment-form">
+                <textarea placeholder="Оставьте ваш комментарий..." class="comment-input"></textarea>
+                <button onclick="addComment(this)">Отправить</button>
+            </div>
+            <div class="comments-list" id="comments-3">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addComment(button) {
+        const commentForm = button.parentElement;
+        const commentInput = commentForm.querySelector('.comment-input');
+        const commentText = commentInput.value.trim();
+        
+        if (commentText === '') {
+            alert('Пожалуйста, введите текст комментария');
+            return;
+        }
+        
+        const commentsList = commentForm.nextElementSibling;
+        const newComment = document.createElement('div');
+        newComment.className = 'comment';
+        
+        const currentUser = 'Анонимный пользователь';
+        const currentDate = new Date().toLocaleString();
+        
+        newComment.innerHTML = `
+            <div class="comment-author">${currentUser} <span class="comment-date">${currentDate}</span></div>
+            <div class="comment-text">${commentText}</div>
+        `;
+        
+        commentsList.insertBefore(newComment, commentsList.firstChild);
+        
+        commentInput.value = '';
+    }
+    
+    document.querySelectorAll('.comment-input').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const button = this.parentElement.querySelector('button');
+                addComment(button);
+            }
+        });
+    });
+</script>
+</body>
+</html>

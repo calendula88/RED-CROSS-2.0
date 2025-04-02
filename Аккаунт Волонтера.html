@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аккаунт волонтера | Красный Крест</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-color: #c72c3b;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            max-width: 120px;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .profile-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid #c72c3b;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            color: #c72c3b;
+            margin-bottom: 5px;
+        }
+        
+        .volunteer-status {
+            display: inline-block;
+            background-color: #e9f7ef;
+            color: #28a745;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .profile-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+        
+        .stats-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            margin-top: 50px;
+        }
+        
+        .section-title {
+            color: #c72c3b;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #c72c3b;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .actions {
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #c72c3b;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #a82431;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .events-list {
+            margin-top: 30px;
+        }
+        
+        .event-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .event-date {
+            background-color: #c72c3b;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 80px;
+            margin-right: 20px;
+        }
+        
+        .event-day {
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .event-details {
+            flex: 1;
+        }
+        
+        .event-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .event-description {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .event-hours {
+            color: #c72c3b;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="лого.png" alt="Логотип Красного Креста" class="logo">
+        <h1>Аккаунт волонтера</h1>
+    </header>
+    
+    <div class="container">
+        <div class="profile-section">
+            <div class="profile-header">
+                <img src="рома.jpg" alt="Аватар пользователя" class="avatar">
+                <div class="profile-info">
+                    <h2 class="profile-name">Максим Драмбович</h2>
+                    <div class="volunteer-status">Пассивный волонтер</div>
+                    <div>ID: VOL-758394</div>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-item">
+                    <span class="detail-label">Статус волонтерства:</span>
+                    <span class="detail-value">Активный участник (с 2023)</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Возраст:</span>
+                    <span class="detail-value">18 лет</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Адрес регистрации:</span>
+                    <span class="detail-value">г. Санкт-Петербург, ул. Пушкина, д. 15, кв. 42</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Телефон:</span>
+                    <span class="detail-value">+7 (912) 345-67-89</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Электронная почта:</span>
+                    <span class="detail-value">Maksim_DRAMBO@yandex.ru</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Направления:</span>
+                    <span class="detail-value">Помощь пожилым, экстренная помощь</span>
+                </div>
+            </div>
+                <a href="Аккаунт.html" class="btn btn-secondary">В личный кабинет</a>
+            </div>
+        </div>
+        
+
+
+        <div class="stats-section">
+            <h3 class="section-title">Статистика участия</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Всего акций</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-value">127</div>
+                    <div class="stat-label">Часов волонтерства</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Обучений пройдено</div>
+                </div>
+            </div>
+            
+            <h3 class="section-title">Последние участия в акциях</h3>
+            
+            <div class="events-list">
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">12</div>
+                        <div class="event-month">нояб</div>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-title">Помощь пострадавшим от наводнения</div>
+                        <div class="event-description">Распределение гуманитарной помощи, организация временного жилья</div>
+                        <div class="event-hours">8 часов</div>
+                    </div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">5</div>
+                        <div class="event-month">нояб</div>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-title">Акция "Теплая осень"</div>
+                        <div class="event-description">Раздача теплой одежды и продуктов нуждающимся</div>
+                        <div class="event-hours">6 часов</div>
+                    </div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-date">
+                        <div class="event-day">28</div>
+                        <div class="event-month">окт</div>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-title">Обучение первой помощи</div>
+                        <div class="event-description">Проведение мастер-классов для школьников</div>
+                        <div class="event-hours">4 часа</div>
+                    </div>
+                </div>
+    </div>
+</body>
+</html>

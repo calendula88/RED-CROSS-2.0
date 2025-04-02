@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волонтерство в Красном Кресте</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #cc0000;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .volunteer-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .required:after {
+            content: " *";
+            color: #cc0000;
+        }
+        
+        .submit-btn {
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a30000;
+        }
+        
+        .optional {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .logo {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="лого.png" alt="Логотип Красного Креста" class="logo">
+            <h1>Присоединяйтесь к нашей команде волонтеров</h1>
+        </header>
+        
+        <div class="volunteer-form">
+            <form id="volunteerApplication">
+                <div class="form-group">
+                    <label for="firstName" class="required">Имя</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName" class="required">Фамилия</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" name="email">
+                    <span class="optional">(не обязательно)</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="required">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="about" class="required">Расскажите о себе</label>
+                    <textarea id="about" name="about" required placeholder="Почему вы хотите стать волонтером? Сколько вам лет? Какие у вас навыки и опыт? Чем вы можете помочь?"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Отправить анкету</button>
+            </form>
+        </div>
+        
+    </div>
+    
+    <script>
+        document.getElementById('volunteerApplication').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            alert('Спасибо за вашу заявку! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

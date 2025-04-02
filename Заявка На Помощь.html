@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запросить помощь волонтеров | Красный Крест</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #cc0000;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .help-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .required:after {
+            content: " *";
+            color: #cc0000;
+        }
+        
+        input[type="text"],
+        input[type="tel"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus {
+            border-color: #cc0000;
+            outline: none;
+        }
+        
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a30000;
+        }
+        
+        .optional {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #cc0000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="лого.png" alt="Логотип Красного Креста" class="logo">
+            <h1>Запросить помощь волонтеров</h1>
+            <p>Заполните форму, и мы постараемся вам помочь</p>
+        </div>
+    </header>
+        
+        <div class="help-form">
+            <form id="helpRequestForm">
+                <div class="form-group">
+                    <label for="firstName" class="required">Имя</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName" class="required">Фамилия</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age" class="required">Возраст</label>
+                    <input type="number" id="age" name="age" min="1" max="120" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="required">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem" class="required">Опишите вашу проблему</label>
+                    <textarea id="problem" name="problem" required placeholder="Подробно опишите ситуацию, в которой вам нужна помощь"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Ваш адрес</label>
+                    <input type="text" id="address" name="address" placeholder="Улица, дом, квартира">
+                    <span class="optional">(не обязательно)</span>
+                </div>
+                
+                <button type="submit" class="submit-btn">Отправить запрос</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('helpRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            alert('Ваш запрос отправлен. Мы свяжемся с вами в ближайшее время.');
+            
+            setTimeout(function() {
+                window.location.href = "request-confirmation.html";
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

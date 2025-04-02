@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор врача - Больница</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .specializations-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .specialization {
+            width: 300px;
+            height: 300px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .specialization:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .specialization-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .specialization-code {
+            font-size: 24px;
+            text-align: center;
+            margin: 20px 0;
+            color: #3498db;
+        }
+        .doctors-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .doctors-window {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+        .doctors-list {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .doctor-card {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background-color: #f9f9f9;
+            flex: 1;
+            min-width: 150px;
+        }
+        .doctor-card:hover {
+            background-color: #e9f7fe;
+            border-color: #3498db;
+        }
+        .doctor-card.active {
+            background-color: #d4edff;
+            border-color: #2980b9;
+        }
+        .doctor-info {
+            display: none;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin-top: 20px;
+        }
+        .doctor-info.active {
+            display: block;
+        }
+        .doctor-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            background-color: #eee;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .doctor-details {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Выберете необходимого врача</h1>
+    
+    <div class="specializations-container">
+        <div class="specialization" onclick="showSpecialization('physical')">
+            <div class="specialization-title">По физическим травмам</div>
+            <div style="text-align: center; margin-top: auto;"> </div>
+        </div>
+        
+        <div class="specialization" onclick="showSpecialization('psychological')">
+            <div class="specialization-title">По психологическим травмам</div>
+            <div style="text-align: center; margin-top: auto;"></div>
+        </div>
+        
+        <div class="specialization" onclick="showSpecialization('infectious')">
+            <div class="specialization-title">По вирусным и инфекционным заболеваниям</div>
+        </div>
+    </div>
+    
+    <div id="physical-doctors" class="doctors-container">
+        <div class="close-btn" onclick="hideSpecialization()">×</div>
+        <div class="doctors-window">
+            <h2>Врачи по физическим травмам</h2>
+            <div class="doctors-list">
+                <div class="doctor-card" onclick="showDoctorInfo('doctor1', this)">
+                    Травматолог
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor2', this)">
+                    Физиотерапевт
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor3', this)">
+                   Ортопед-травматолог
+                </div>
+            </div>
+            
+            <div id="doctor1" class="doctor-info">
+                <img src="лобанов.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Семен Семенович Лобанов</h3>
+                    <p>Информация о враче: Травматолог высшей категории с опытом работы больше 6 лет. Немного туповат, но со своей работой справляется.</p>
+                </div>
+            </div>
+            
+            <div id="doctor2" class="doctor-info">
+                <img src="мальцев.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Алексей Денисович Мальцев</h3>
+                    <p>Информация о враче: Физиотерапевт. Универсальный как для терапии, так и для операций.</p>
+                </div>
+            </div>
+            
+            <div id="doctor3" class="doctor-info">
+                <img src="варя.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Варвара Черноус Николаевна</h3>
+                    <p>Информация о враче: Ортопед-травматолог, кандидат медицинских наук. Известна своим легомыслием, которое она с чудом совмещает с профессионализмом.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="psychological-doctors" class="doctors-container">
+        <div class="close-btn" onclick="hideSpecialization()">×</div>
+        <div class="doctors-window">
+            <h2>Врачи по психологическим травмам</h2>
+            <div class="doctors-list">
+                <div class="doctor-card" onclick="showDoctorInfo('doctor4', this)">
+                    Ленин
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor5', this)">
+                    Психиатр
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor6', this)">
+                    Психотерапевт
+                </div>
+            </div>
+            
+            <div id="doctor4" class="doctor-info">
+                <img src="левин.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Ленин Борис Аркадеьвич</h3>
+                    <p>Информация о враче: Я Ленин! Хахахах, Ленин! А почему мама мне не говорила... наверное она знала, просто не хотела меня травмировать.</p>
+                </div>
+            </div>
+            
+            <div id="doctor5" class="doctor-info">
+                <img src="романенко.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Романенко Глеб Викторович</h3>
+                    <p>Информация о враче: Психотерапевт, специалист по когнитивно-поведенческой терапии. Сын главного врача.</p>
+                </div>
+            </div>
+            
+            <div id="doctor6" class="doctor-info">
+                <img src="быков.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Быков Андрей Евгеньевич.</h3>
+                    <p>Информация о враче: Психиатр-психотерапевт, глава терапевтического отделения. На подработке в психотерапии.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="infectious-doctors" class="doctors-container">
+        <div class="close-btn" onclick="hideSpecialization()">×</div>
+        <div class="doctors-window">
+            <h2>Врачи по вирусным и инфекционным заболеваниям</h2>
+            <div class="doctors-list">
+                <div class="doctor-card" onclick="showDoctorInfo('doctor7', this)">
+                    Гинеколог
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor8', this)">
+                    Проктолог
+                </div>
+                <div class="doctor-card" onclick="showDoctorInfo('doctor9', this)">
+                    Венеролог
+                </div>
+            </div>
+            
+            <div id="doctor7" class="doctor-info">
+                <img src="фил.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Фил Ричарадс</h3>
+                    <p>Информация о враче: Гинеколог со стажем. Американский специалист, работающий по обмену. Частично русифицирован.</p>
+                </div>
+            </div>
+            
+            <div id="doctor8" class="doctor-info">
+                <img src="люба.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Любовь Михайловна Скрябина</h3>
+                    <p>Информация о враче: Старшая медсестра. На подработке в проктологии в связи заменой поста старшей медсестры.</p>
+                </div>
+            </div>
+            
+            <div id="doctor9" class="doctor-info">
+                <img src="купитмашка.jpg" alt="Фото врача" class="doctor-photo">
+                <div class="doctor-details">
+                    <h3>Выбранный врач: Иван Натанович Купитман</h3>
+                    <p>Информация о враче: Венеролог. Самый большой стаж работы в больнице. Алкоголик, любитель шикарных коньяков.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSpecialization(spec) {
+            document.getElementById(spec + '-doctors').style.display = 'flex';
+        }
+        
+        function hideSpecialization() {
+            const allContainers = document.querySelectorAll('.doctors-container');
+            allContainers.forEach(container => {
+                container.style.display = 'none';
+            });
+            
+            const allInfo = document.querySelectorAll('.doctor-info');
+            allInfo.forEach(info => {
+                info.classList.remove('active');
+            });
+            
+            const allCards = document.querySelectorAll('.doctor-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+        
+        function showDoctorInfo(doctorId, element) {
+            const allInfo = document.querySelectorAll('.doctor-info');
+            allInfo.forEach(info => {
+                info.classList.remove('active');
+            });
+            
+            const allCards = document.querySelectorAll('.doctor-card');
+            allCards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            document.getElementById(doctorId).classList.add('active');
+            
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
