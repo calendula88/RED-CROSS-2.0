@@ -17,15 +17,15 @@
             align-items: center;
             height: 100vh;
         }
-            .bg-video {
-                position: fixed;
-                right: 0;
-                bottom: 0;
-                min-width: 100%;
-                min-height: 80%;
-                width: auto;
-                height: 80%;
-                z-index: -9999;
+        .bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 80%;
+            width: auto;
+            height: 80%;
+            z-index: -9999;
         }
         .registration-form {
             background-color: #ffffff;
@@ -69,6 +69,13 @@
         .terms {
             text-align: center;
         }
+        #errorMsg {
+            color: #e63946;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -77,14 +84,14 @@
 </video>
     <div class="registration-form">
         <h2>Регистрация</h2>
-        <form action="submit_registration.php" method="POST">
+        <form id="registerForm">
             <div class="form-group">
                 <label for="first_name">Логин:</label>
-                <input type="text" max="64" id="first_name" name="first_name" required>
+                <input type="text" maxlength="64" id="first_name" name="first_name" required>
             </div>
             <div class="form-group">
                 <label for="last_name">Имя и Фамилия:</label>
-                <input type="text" max="64" min="3" id="last_name" name="last_name" required>
+                <input type="text" maxlength="64" minlength="3" id="last_name" name="last_name" required>
             </div>
             <div class="form-group">
                 <label for="email">Электронная почта:</label>
@@ -92,16 +99,36 @@
             </div>
             <div class="form-group">
                 <label for="password">Пароль:</label>
-                <input type="password" id="password" min="7" max="64"
-                 name="password">
+                <input type="password" id="password" minlength="7" maxlength="64" name="password" required>
             </div>
             <div class="form-group terms">
                 <input type="checkbox" id="terms" name="terms" required>
                 <label for="terms">Я согласен с условиями использования</label>
             </div>
-            <button href="H:\максим\САЙТ\спс.html">Зарегестрироваться</button>
+            <button type="submit">Зарегистрироваться</button>
+            <div id="errorMsg"></div>
         </form>
     </div>
 
+<script type="module" src="firebase.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorBox = document.getElementById('errorMsg');
+    errorBox.style.display = 'none';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    try {
+        await window.createUser(email, password);
+        alert('Регистрация успешна!');
+        window.location.href = 'спс.html';
+    } catch (error) {
+        errorBox.textContent = 'Ошибка: ' + error.message;
+        errorBox.style.display = 'block';
+    }
+});
+</script>
 </body>
 </html>
